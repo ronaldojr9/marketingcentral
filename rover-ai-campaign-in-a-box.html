@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rover AI — Campaign-in-a-Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   ZUMASYS / ROVER AI CAMPAIGN-IN-A-BOX
+   Brand Colors from Frontify Style Guide
+   ============================================ */
+:root {
+  /* Rover Primary */
+  --cerulean: #009BD8;
+  --manatee: #838690;
+  --tarawera: #0B3655;
+  --jaffa: #EC7834;
+
+  /* Zumasys Primary */
+  --charcoal: #333333;
+  --silver: #C0C0C0;
+  --charcoal2: #555555;
+  --mercury: #E6E6E6;
+  --zumasys-orange: #FF6600;
+  --faded-orange: #EB6B3B;
+
+  /* Functional */
+  --sidebar-bg: #0B3655;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: rgba(255,255,255,0.1);
+  --sidebar-active: rgba(0,155,216,0.25);
+  --content-bg: #f5f6f8;
+  --card-bg: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e2e5ea;
+  --success: #28a745;
+  --warning: #EC7834;
+  --info: #009BD8;
+  --danger: #dc3545;
+
+  /* Fonts */
+  --font-body: 'Open Sans', sans-serif;
+  --font-rover: 'Barlow', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--content-bg);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--tarawera);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 20px 20px 8px;
+}
+
+.sidebar-logo {
+  font-family: var(--font-rover);
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-logo .ai { color: var(--jaffa); }
+.sidebar-logo .rover { color: #fff; }
+
+.sidebar-subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+.sidebar-section {
+  margin-top: 20px;
+  padding: 0 12px;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.45);
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 400;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.sidebar-item:hover { background: var(--sidebar-hover); }
+.sidebar-item.active { background: var(--sidebar-active); font-weight: 600; }
+
+.sidebar-item .icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.sidebar-item .badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.badge-new { background: var(--cerulean); color: #fff; }
+.badge-todo { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+.badge-progress { background: rgba(236,120,52,0.2); color: var(--jaffa); }
+
+.new-campaign-btn {
+  margin: 12px;
+  padding: 10px;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.new-campaign-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  padding: 32px 40px 60px;
+  max-width: 1100px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.page-title {
+  font-family: var(--font-rover);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-header .card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.card-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tarawera);
+}
+
+/* ============================================
+   WELCOME / DASHBOARD
+   ============================================ */
+.getting-started-banner {
+  background: linear-gradient(135deg, var(--tarawera) 0%, #0d4a75 100%);
+  color: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.progress-ring {
+  width: 90px;
+  height: 90px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+  width: 90px;
+  height: 90px;
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 6;
+}
+
+.progress-ring .bg { stroke: rgba(255,255,255,0.15); }
+.progress-ring .fg { stroke: var(--cerulean); stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+
+.progress-ring .label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.progress-ring .label .pct {
+  font-size: 22px;
+  font-weight: 800;
+  display: block;
+}
+
+.progress-ring .label .sub {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.getting-started-info h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.getting-started-info p {
+  font-size: 13.5px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.progress-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.progress-stats span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.stat-done::before { background: var(--cerulean) !important; }
+.stat-remaining::before { background: rgba(255,255,255,0.3) !important; }
+
+/* Step Cards Row */
+.steps-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.step-card {
+  min-width: 110px;
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  position: relative;
+}
+
+.step-card:hover {
+  border-color: var(--cerulean);
+  box-shadow: 0 2px 8px rgba(0,155,216,0.12);
+}
+
+.step-card.completed { border-color: var(--success); }
+.step-card.completed::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step-card .step-num {
+  font-size: 10px;
+  color: var(--text-muted);
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+
+.step-card .step-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.step-card .step-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 2px;
+}
+
+.step-card .step-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Up Next */
+.up-next-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.up-next-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.up-next-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.up-next-card:first-child { border-color: var(--cerulean); }
+.up-next-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+.up-next-card .unc-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.up-next-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 6px;
+}
+
+.up-next-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Legend */
+.legend-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-item {
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-item .li-icon {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.legend-item strong { font-weight: 700; }
+
+.legend-customize { background: #f5f6f8; }
+.legend-personalized { background: #f0faf0; border-left: 3px solid var(--success); }
+.legend-key { background: #eef7fc; border-left: 3px solid var(--cerulean); }
+.legend-important { background: #fef5f0; border-left: 3px solid var(--jaffa); }
+
+/* ============================================
+   CAMPAIGN TIMELINE
+   ============================================ */
+.timeline-note {
+  background: #eef7fc;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--tarawera);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.timeline-note .tn-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.timeline-item {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.timeline-content { flex: 1; }
+
+.timeline-date {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.timeline-content h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 4px;
+}
+
+.timeline-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.timeline-content .partner-note {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.timeline-content .partner-note strong { color: var(--tarawera); }
+
+.action-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* ============================================
+   YOUR PROFILE (FORM)
+   ============================================ */
+.profile-form { max-width: 680px; }
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tarawera);
+  margin-bottom: 6px;
+}
+
+.form-group .hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  transition: border-color 0.15s;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--cerulean);
+  box-shadow: 0 0 0 3px rgba(0,155,216,0.1);
+}
+
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+.form-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.btn-primary {
+  background: var(--cerulean);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.btn-primary:hover { background: #0088c0; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cerulean);
+  border: 1.5px solid var(--cerulean);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.btn-secondary:hover { background: rgba(0,155,216,0.06); }
+
+.btn-orange {
+  background: var(--jaffa);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.btn-orange:hover { background: #d96a2b; }
+
+/* Profile lock notice */
+.lock-notice {
+  background: #fef5f0;
+  border: 1px solid #f5d5c0;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.lock-notice .lock-icon { font-size: 14px; color: var(--jaffa); margin-right: 6px; }
+.lock-notice strong { color: var(--jaffa); }
+.lock-notice p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+.lock-notice .btn-orange { margin-top: 12px; }
+
+/* ============================================
+   MESSAGING GUIDE
+   ============================================ */
+.msg-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.msg-section h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msg-section p, .msg-section li {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.msg-section strong { color: var(--text-primary); }
+
+.callout {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.callout-blue { background: #eef7fc; border-left: 3px solid var(--cerulean); }
+.callout-orange { background: #fef5f0; border-left: 3px solid var(--jaffa); }
+.callout-green { background: #f0faf0; border-left: 3px solid var(--success); }
+
+.callout strong { font-weight: 700; }
+
+.numbered-feature {
+  padding: 16px 20px;
+  border-left: 3px solid var(--cerulean);
+  margin-bottom: 14px;
+  background: #fafbfc;
+  border-radius: 0 8px 8px 0;
+}
+
+.numbered-feature h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--jaffa);
+  margin-bottom: 6px;
+}
+
+.numbered-feature p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.value-prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.value-prop-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--border);
+}
+
+.value-prop-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.value-prop-table td:first-child {
+  font-weight: 700;
+  color: var(--tarawera);
+  min-width: 200px;
+}
+
+/* ============================================
+   AI CONTENT GENERATION PAGES
+   ============================================ */
+.ai-gen-section {
+  margin-bottom: 24px;
+}
+
+.ai-gen-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 6px;
+}
+
+.generate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--cerulean), #0077a8);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.generate-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,155,216,0.3); }
+.generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.generate-btn .spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.generate-btn.loading .spinner { display: inline-block; }
+.generate-btn.loading .btn-text { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ai-output {
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 16px;
+  min-height: 120px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  display: none;
+}
+
+.ai-output.visible { display: block; }
+
+.ai-output h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 8px;
+}
+
+.ai-output .copy-btn {
+  float: right;
+  background: var(--tarawera);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.ai-output .copy-btn:hover { background: #0d4a75; }
+
+.template-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+
+.template-tab {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: var(--font-body);
+}
+
+.template-tab:hover { color: var(--text-primary); }
+.template-tab.active { color: var(--cerulean); border-bottom-color: var(--cerulean); }
+
+/* ============================================
+   LAUNCH READINESS CHECKLIST
+   ============================================ */
+.checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.checklist-progress {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jaffa);
+}
+
+.checklist-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.checklist-tab {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.checklist-tab:hover { border-color: var(--cerulean); color: var(--cerulean); }
+.checklist-tab.active { background: var(--cerulean); color: #fff; border-color: var(--cerulean); }
+
+.checklist-category {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--cerulean);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-item .check-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tarawera);
+}
+
+.check-item .check-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.check-item.checked .check-label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   API KEY MODAL
+   ============================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.visible { display: flex; }
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tarawera);
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .sidebar { width: 60px; min-width: 60px; }
+  .sidebar .sidebar-item span:not(.icon), .sidebar-section-label, .sidebar-subtitle, .sidebar-footer, .new-campaign-btn span { display: none; }
+  .sidebar .badge { display: none; }
+  .main { margin-left: 60px; padding: 20px; }
+  .up-next-grid { grid-template-columns: 1fr; }
+  .steps-row { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     SIDEBAR
+     ============================================ -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo"><span class="rover">ROVER</span><span class="ai">AI</span></div>
+    <div class="sidebar-subtitle">Campaign-in-a-Box</div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Your Campaigns</div>
+    <button class="new-campaign-btn" onclick="showApiModal()">
+      <span>⊕</span> <span>New Campaign</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Getting Started</div>
+    <div class="sidebar-item active" data-page="welcome">
+      <span class="icon">🏠</span> <span>Welcome</span>
+    </div>
+    <div class="sidebar-item" data-page="timeline">
+      <span class="icon">📈</span> <span>Campaign Timeline</span>
+    </div>
+    <div class="sidebar-item" data-page="profile">
+      <span class="icon">⚙</span> <span>Your Profile</span>
+      <span class="badge badge-todo">TO DO</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Campaign Tools</div>
+    <div class="sidebar-item" data-page="messaging">
+      <span class="icon">💬</span> <span>Messaging Guide</span>
+    </div>
+    <div class="sidebar-item" data-page="email">
+      <span class="icon">✉</span> <span>Email Templates</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="social">
+      <span class="icon">📤</span> <span>Social Templates</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="blog">
+      <span class="icon">📄</span> <span>Blog Content</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="press">
+      <span class="icon">📰</span> <span>Press Release</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="memo">
+      <span class="icon">📧</span> <span>Internal Memo</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="sales">
+      <span class="icon">💼</span> <span>Sales Toolkit</span>
+      <span class="badge badge-new">NEW</span>
+    </div>
+    <div class="sidebar-item" data-page="checklist">
+      <span class="icon">🚀</span> <span>Launch Readiness</span>
+      <span class="badge badge-progress" id="checklistBadge">0/13</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    © 2026 Zumasys, Inc. · Confidential<br>
+    Last updated: March 2026
+  </div>
+</nav>
+
+<!-- ============================================
+     MAIN CONTENT AREA
+     ============================================ -->
+<div class="main">
+
+  <!-- ==================== WELCOME ==================== -->
+  <div class="page active" id="page-welcome">
+    <h1 class="page-title">Rover AI Campaign-in-a-Box</h1>
+    <p class="page-subtitle">Everything you need to position, promote, and launch Rover AI with your customers.</p>
+
+    <div class="getting-started-banner">
+      <div class="progress-ring">
+        <svg viewBox="0 0 90 90">
+          <circle class="bg" cx="45" cy="45" r="38"/>
+          <circle class="fg" id="progressCircle" cx="45" cy="45" r="38"
+            stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+        </svg>
+        <div class="label">
+          <span class="pct" id="progressPct">0%</span>
+          <span class="sub">Complete</span>
+        </div>
+      </div>
+      <div class="getting-started-info">
+        <h2>Getting Started</h2>
+        <p>Complete your profile to unlock AI-personalized messaging, email templates, and campaign tools.</p>
+        <div class="progress-stats">
+          <span class="stat-done"><span id="doneCount">0</span> done</span>
+          <span class="stat-remaining"><span id="remainCount">9</span> remaining</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-row" id="stepsRow">
+      <div class="step-card" data-page="profile">
+        <span class="step-num">01</span>
+        <div class="step-icon" style="background:#eef7fc;color:var(--cerulean);">⚙</div>
+        <div class="step-title">Your Profile</div>
+        <div class="step-desc">Tell us about your market</div>
+      </div>
+      <div class="step-card" data-page="messaging">
+        <span class="step-num">02</span>
+        <div class="step-icon" style="background:#f5f0fc;color:#7c5cbf;">💬</div>
+        <div class="step-title">Messaging Guide</div>
+        <div class="step-desc">Review personalized positioning</div>
+      </div>
+      <div class="step-card" data-page="email">
+        <span class="step-num">03</span>
+        <div class="step-icon" style="background:#eef7fc;color:var(--cerulean);">✉</div>
+        <div class="step-title">Email Templates</div>
+        <div class="step-desc">Generate outreach emails</div>
+      </div>
+      <div class="step-card" data-page="social">
+        <span class="step-num">04</span>
+        <div class="step-icon" style="background:#f0faf0;color:var(--success);">📤</div>
+        <div class="step-title">Social Templates</div>
+        <div class="step-desc">Generate social posts</div>
+      </div>
+      <div class="step-card" data-page="blog">
+        <span class="step-num">05</span>
+        <div class="step-icon" style="background:#f5f6f8;color:var(--charcoal);">📄</div>
+        <div class="step-title">Blog Content</div>
+        <div class="step-desc">Generate a blog article</div>
+      </div>
+      <div class="step-card" data-page="press">
+        <span class="step-num">06</span>
+        <div class="step-icon" style="background:#f5f6f8;color:var(--charcoal);">📰</div>
+        <div class="step-title">Press Release</div>
+        <div class="step-desc">Generate a press release</div>
+      </div>
+      <div class="step-card" data-page="memo">
+        <span class="step-num">07</span>
+        <div class="step-icon" style="background:#fef5f0;color:var(--jaffa);">📧</div>
+        <div class="step-title">Internal Memo</div>
+        <div class="step-desc">Generate an internal memo</div>
+      </div>
+      <div class="step-card" data-page="sales">
+        <span class="step-num">08</span>
+        <div class="step-icon" style="background:#f5f6f8;color:var(--charcoal);">💼</div>
+        <div class="step-title">Sales Toolkit</div>
+        <div class="step-desc">Generate sales tools</div>
+      </div>
+      <div class="step-card" data-page="checklist">
+        <span class="step-num">09</span>
+        <div class="step-icon" style="background:#f0faf0;color:var(--success);">🚀</div>
+        <div class="step-title">Campaign Checklist</div>
+        <div class="step-desc">0 of 13 tasks</div>
+      </div>
+    </div>
+
+    <div class="up-next-label">UP NEXT</div>
+    <div class="up-next-grid">
+      <div class="up-next-card" data-page="profile">
+        <div class="unc-icon">⚙</div>
+        <h4>Complete Your Profile</h4>
+        <p>Tell us about your market so AI can personalize your entire campaign kit.</p>
+      </div>
+      <div class="up-next-card" data-page="timeline">
+        <div class="unc-icon">📈</div>
+        <h4>View Campaign Timeline</h4>
+        <p>See key milestones and dates for your planning.</p>
+      </div>
+    </div>
+
+    <div class="legend-section">
+      <h4>ℹ As You Use Each Tool, Look For</h4>
+      <div class="legend-item legend-customize">
+        <span class="li-icon">⚙</span>
+        <span><strong>Customize for Your Market</strong> — Generic guidance. Complete your profile to replace these with personalized suggestions.</span>
+      </div>
+      <div class="legend-item legend-personalized">
+        <span class="li-icon">✨</span>
+        <span><strong style="color:var(--success);">Personalized for You</strong> — AI-generated suggestions based on your profile. Edit as needed.</span>
+      </div>
+      <div class="legend-item legend-key">
+        <span class="li-icon">🔵</span>
+        <span><strong style="color:var(--cerulean);">Key Message</strong> — Core positioning that should remain consistent across all partner communications.</span>
+      </div>
+      <div class="legend-item legend-important">
+        <span class="li-icon">⚠</span>
+        <span><strong style="color:var(--jaffa);">Important</strong> — Critical context or constraints to keep in mind.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CAMPAIGN TIMELINE ==================== -->
+  <div class="page" id="page-timeline">
+    <h1 class="page-title">Campaign Timeline</h1>
+    <p class="page-subtitle">Key milestones that matter for your planning. This shows what your customers will see and when you need to be ready.</p>
+
+    <div class="timeline-note">
+      <span class="tn-icon">ℹ</span>
+      <span><strong>Planning note:</strong> All dates below are 2026. Your go-to-market activities should align with Zumasys's launch phases but can be adapted to your customer communication cadence.</span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--success);">🟢</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--success);">Q1 2026</div>
+        <h3>Early Access & Beta Testing</h3>
+        <p>Select customers test Rover AI capabilities, provide feedback on AI assistant features and ERP integration.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Do not promote publicly yet. Use this time to prepare your messaging and identify first target customers.</div>
+        <span class="action-badge" style="background:var(--tarawera);">PARTNER ACTION: PREPARE</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--jaffa);">🟠</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--jaffa);">APRIL 2026</div>
+        <h3>Go / No-Go Decision</h3>
+        <p>Final decision on general availability launch. Partners notified of launch date and full feature set.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Green light to finalize launch communications. Do not send customer communications before this date.</div>
+        <span class="action-badge" style="background:var(--jaffa);">PARTNER ACTION: FINALIZE</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--cerulean);">🔵</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--cerulean);">WEEK OF APRIL 13</div>
+        <h3>Campaign-in-a-Box Distributed</h3>
+        <p>Finalized campaign kits distributed to all partners. Includes messaging guide, email templates, social assets, and one-pagers.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> You receive your complete campaign kit. Customize for your market and prepare to execute with a full week before launch.</div>
+        <span class="action-badge" style="background:var(--cerulean);">PARTNER ACTION: CUSTOMIZE & PREPARE</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--tarawera);">🔷</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--tarawera);">APRIL – MAY</div>
+        <h3>Partner Training</h3>
+        <p>Detailed partner training on Rover AI capabilities, use cases, integration features, and customer conversation strategies.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Attend training to deepen your team's expertise and prepare for customer conversations.</div>
+        <span class="action-badge" style="background:var(--tarawera);">PARTNER ACTION: TRAIN</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--success);">🚀</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--success);">MAY 2026</div>
+        <h3>General Availability — Rover AI for All Customers</h3>
+        <p>Rover AI available across Rover ERP and Rover Business Suite. Launch webinar, press release, and social activation.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Execute your launch communications. Direct customers to Rover AI.</div>
+        <span class="action-badge" style="background:var(--success);">PARTNER ACTION: LAUNCH</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--cerulean);">🌊</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--cerulean);">JUNE – SEPTEMBER</div>
+        <h3>Partner Activation</h3>
+        <p>Ongoing partner-led customer outreach and campaigns. Use your Campaign-in-a-Box to create vertical-specific messaging and outreach materials.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Execute your go-to-market campaigns. Leverage the Campaign-in-a-Box tools to build customized materials for your verticals and target accounts.</div>
+        <span class="action-badge" style="background:var(--cerulean);">PARTNER ACTION: ACTIVATE & GROW</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:var(--manatee);">🏆</div>
+      <div class="timeline-content">
+        <div class="timeline-date" style="color:var(--manatee);">Q3 – Q4 2026</div>
+        <h3>Customer Success Stories & Innovation Showcase</h3>
+        <p>Community innovation programs launch. Encourage your customers to participate. Winners become showcase case studies for your sales efforts.</p>
+        <div class="partner-note"><strong>What this means for you:</strong> Nominate top customers. Capture success stories.</div>
+        <span class="action-badge" style="background:var(--manatee);">PARTNER ACTION: CHAMPION</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== YOUR PROFILE ==================== -->
+  <div class="page" id="page-profile">
+    <h1 class="page-title">Your Profile</h1>
+    <p class="page-subtitle">Tell us about your market so AI can personalize your entire campaign kit. All fields help the AI generate better, more targeted content.</p>
+
+    <div class="card profile-form">
+      <div class="form-section-title">About Your Organization</div>
+
+      <div class="form-group">
+        <label>Company Name</label>
+        <input type="text" id="companyName" placeholder="e.g., Acme Distribution Solutions">
+      </div>
+
+      <div class="form-group">
+        <label>Your Name & Title</label>
+        <input type="text" id="contactName" placeholder="e.g., Jane Smith, VP of Marketing">
+      </div>
+
+      <div class="form-group">
+        <label>Company Website</label>
+        <input type="url" id="companyUrl" placeholder="e.g., https://www.acmedist.com">
+      </div>
+
+      <div class="form-section-title">Your Market</div>
+
+      <div class="form-group">
+        <label>Primary Industry / Vertical</label>
+        <div class="hint">What industry do most of your customers operate in?</div>
+        <select id="industry">
+          <option value="">Select an industry...</option>
+          <option value="distribution">Distribution & Wholesale</option>
+          <option value="manufacturing">Manufacturing</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="education">Education (Higher Ed / K-12)</option>
+          <option value="nonprofit">Nonprofit & Associations</option>
+          <option value="government">Government & Public Sector</option>
+          <option value="retail">Retail & E-commerce</option>
+          <option value="professional-services">Professional Services</option>
+          <option value="construction">Construction & Field Services</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Target Customer Size</label>
+        <select id="customerSize">
+          <option value="">Select typical customer size...</option>
+          <option value="smb">Small Business (1–50 employees)</option>
+          <option value="mid">Mid-Market (51–500 employees)</option>
+          <option value="enterprise">Enterprise (500+ employees)</option>
+          <option value="mixed">Mixed / All Sizes</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Top Customer Pain Points</label>
+        <div class="hint">What are the biggest challenges your customers face that Rover AI could solve?</div>
+        <textarea id="painPoints" placeholder="e.g., Manual data entry across disconnected systems, slow reporting, lack of real-time visibility into inventory and financials..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Key Systems Your Customers Use</label>
+        <div class="hint">What ERP, CRM, or other business systems are common in your customer base?</div>
+        <textarea id="keySystems" placeholder="e.g., Legacy PICK/MultiValue systems, QuickBooks, Salesforce, custom-built reporting tools..."></textarea>
+      </div>
+
+      <div class="form-section-title">Rover AI Focus</div>
+
+      <div class="form-group">
+        <label>Most Exciting Rover AI Capabilities for Your Market</label>
+        <div class="hint">Which Rover AI features will resonate most with your customers?</div>
+        <textarea id="aiCapabilities" placeholder="e.g., Natural language queries for inventory and financials, automated email generation for collections, AI-powered production scheduling suggestions..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Competitive Landscape</label>
+        <div class="hint">What alternatives or competitors do your customers consider?</div>
+        <textarea id="competitors" placeholder="e.g., SAP Business One, NetSuite, Acumatica, or staying with legacy systems..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Your Unique Value Proposition</label>
+        <div class="hint">What makes your organization different from other Rover AI partners?</div>
+        <textarea id="uniqueValue" placeholder="e.g., 20+ years of industry expertise, dedicated support team, proven implementation methodology for PICK migrations..."></textarea>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:24px;">
+        <button class="btn-primary" onclick="saveProfile()">💾 Save Profile & Generate Content</button>
+        <button class="btn-secondary" onclick="clearProfile()">Clear Form</button>
+      </div>
+
+      <div id="profileSavedMsg" style="display:none;margin-top:16px;padding:12px 16px;background:#f0faf0;border-radius:8px;border-left:3px solid var(--success);font-size:13px;color:var(--success);font-weight:600;">
+        ✅ Profile saved! Your campaign tools are now unlocked and personalized.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MESSAGING GUIDE ==================== -->
+  <div class="page" id="page-messaging">
+    <h1 class="page-title">Messaging Guide</h1>
+    <p class="page-subtitle">High-level positioning and value propositions for Rover AI. Complete your profile to auto-customize.</p>
+
+    <div class="msg-section">
+      <h3>🌟 What Is Rover AI?</h3>
+      <p><strong>North Star:</strong> "Your AI-powered business companion that lives inside Rover ERP — turning your data into decisions, answers, and actions in seconds."</p>
+      <br>
+      <p><strong>The story:</strong> Zumasys has spent 40+ years building trusted data solutions for businesses that run on PICK/MultiValue systems. Now with AI, Rover ERP gets even smarter. Rover AI is the intelligent assistant that understands your business context, answers questions in natural language, automates repetitive tasks, and surfaces insights you didn't know to ask for — all from within the ERP you already trust.</p>
+      <br>
+      <p>Rover AI includes: <strong>Natural Language Queries</strong>, <strong>Automated Actions</strong> (email, record creation), <strong>Contextual Suggestions</strong>, and <strong>Proactive Insights</strong>. Available across Rover ERP and Rover Business Suite on desktop and mobile.</p>
+
+      <div class="callout callout-blue">
+        <strong>🔵 Lead with outcomes, not technology:</strong> "It's not about having AI in your ERP — it's about getting answers in seconds instead of hours, automating the tasks that slow your team down, and making smarter decisions with the data you already have."
+      </div>
+
+      <div class="callout callout-orange">
+        <strong>⚠ Positioning note:</strong> Rover AI is <em>not</em> a new product — it's the platform customers already trust, now supercharged with AI. It does not compete with standalone AI tools — it enhances Rover ERP. Say "Rover AI," not "AI tool" or "chatbot."
+      </div>
+    </div>
+
+    <div class="msg-section">
+      <h3>🎯 Four Things to Know</h3>
+      <p>When talking to customers, anchor on these capabilities — and always lead with the value they deliver, not the features:</p>
+
+      <div class="numbered-feature">
+        <h4>1. Ask Your ERP Anything — Get Answers in Seconds</h4>
+        <p>No more navigating through menus or running reports to find simple answers. Ask Rover AI natural questions like "What's the status of order #4521?" or "Show me our top 10 customers by revenue this quarter" and get instant, accurate answers from your live data.</p>
+      </div>
+
+      <div class="numbered-feature">
+        <h4>2. Automate the Work That Slows You Down</h4>
+        <p>Rover AI doesn't just answer questions — it takes action. Generate and send collection emails, create records, update statuses, and trigger workflows directly through conversation. What used to take 15 clicks now takes one sentence.</p>
+      </div>
+
+      <div class="numbered-feature">
+        <h4>3. Context-Aware Intelligence — It Knows Where You Are</h4>
+        <p>Unlike generic AI tools, Rover AI understands your business context. It knows what screen you're on, what record you're viewing, and tailors its suggestions accordingly. Viewing an overdue account? It proactively suggests collection actions. Looking at inventory? It flags reorder needs.</p>
+      </div>
+
+      <div class="numbered-feature">
+        <h4>4. Built on Trust — Your Data, Your Control</h4>
+        <p>Rover AI is built into Rover ERP — your data never leaves your environment to train external models. Enterprise-grade security, role-based access, and full audit trails. AI you can trust because it's AI that respects your data.</p>
+      </div>
+
+      <div class="callout callout-green" style="margin-top:12px;">
+        <strong>⚙ Customize for Your Market:</strong> Replace the examples above with real scenarios your customers face daily. <span id="customizeHint">Complete your profile to get AI-personalized suggestions.</span>
+      </div>
+    </div>
+
+    <div class="msg-section">
+      <h3>💎 Core Value Propositions</h3>
+      <p>Use these value props in your communications. They work across verticals.</p>
+
+      <table class="value-prop-table">
+        <thead>
+          <tr>
+            <th>Value Prop</th>
+            <th>What to Say</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ask Anything, Get Answers</td>
+            <td>Stop navigating menus and running reports for simple questions. Ask Rover AI in plain English and get instant answers from your live business data.</td>
+          </tr>
+          <tr>
+            <td>Automate Repetitive Tasks</td>
+            <td>From collection emails to record creation — Rover AI handles the repetitive work so your team can focus on what matters. One sentence replaces fifteen clicks.</td>
+          </tr>
+          <tr>
+            <td>Contextual Intelligence</td>
+            <td>Rover AI knows where you are in the system and what you're working on. It proactively suggests next actions, flags issues, and surfaces relevant insights.</td>
+          </tr>
+          <tr>
+            <td>Trusted & Secure</td>
+            <td>Built into Rover ERP with enterprise security, role-based access, and full audit trails. Your data stays in your environment — never used to train external models.</td>
+          </tr>
+          <tr>
+            <td>No Rip & Replace Required</td>
+            <td>Rover AI enhances the ERP system your team already knows and trusts. No new logins, no migration headaches — just smarter capabilities on day one.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== EMAIL TEMPLATES ==================== -->
+  <div class="page" id="page-email">
+    <h1 class="page-title">Email Templates</h1>
+    <p class="page-subtitle">AI-generated, ready-to-send emails personalized for your market. Edit inline, then copy the HTML for your email platform.</p>
+
+    <div id="emailLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Email templates are personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="emailContent" style="display:none;">
+      <div class="template-tabs">
+        <button class="template-tab active" data-tab="email-launch">Launch Announcement</button>
+        <button class="template-tab" data-tab="email-followup">Follow-Up</button>
+        <button class="template-tab" data-tab="email-nurture">Nurture Series</button>
+        <button class="template-tab" data-tab="email-invite">Event Invite</button>
+      </div>
+
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Click generate to create personalized email content based on your profile. You can edit the output directly.</p>
+        <button class="generate-btn" onclick="generateContent('email')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Email Templates</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="email-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIAL TEMPLATES ==================== -->
+  <div class="page" id="page-social">
+    <h1 class="page-title">Social Templates</h1>
+    <p class="page-subtitle">AI-generated social posts for your market across LinkedIn, X, and Facebook. Edit inline, then copy to your social platforms.</p>
+
+    <div id="socialLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Social templates are personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="socialContent" style="display:none;">
+      <div class="template-tabs">
+        <button class="template-tab active" data-tab="social-linkedin">LinkedIn</button>
+        <button class="template-tab" data-tab="social-x">X (Twitter)</button>
+        <button class="template-tab" data-tab="social-facebook">Facebook</button>
+      </div>
+
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Generate social posts tailored to each platform and your specific customer vertical.</p>
+        <button class="generate-btn" onclick="generateContent('social')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Social Posts</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="social-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BLOG CONTENT ==================== -->
+  <div class="page" id="page-blog">
+    <h1 class="page-title">Blog Content</h1>
+    <p class="page-subtitle">AI-generated blog articles positioned for your market. Edit and publish on your company blog or partner portal.</p>
+
+    <div id="blogLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Blog content is personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="blogContent" style="display:none;">
+      <div class="template-tabs">
+        <button class="template-tab active" data-tab="blog-announcement">Launch Announcement</button>
+        <button class="template-tab" data-tab="blog-thought">Thought Leadership</button>
+        <button class="template-tab" data-tab="blog-usecase">Use Case Spotlight</button>
+      </div>
+
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Generate a full blog post ready for your website. Customize the tone and examples for your audience.</p>
+        <button class="generate-btn" onclick="generateContent('blog')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Blog Article</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="blog-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRESS RELEASE ==================== -->
+  <div class="page" id="page-press">
+    <h1 class="page-title">Press Release</h1>
+    <p class="page-subtitle">AI-generated press releases announcing your Rover AI partnership and launch. Edit and distribute to your media contacts.</p>
+
+    <div id="pressLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Press releases are personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="pressContent" style="display:none;">
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Generate a professional press release announcing your Rover AI capabilities to your market.</p>
+        <button class="generate-btn" onclick="generateContent('press')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Press Release</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="press-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERNAL MEMO ==================== -->
+  <div class="page" id="page-memo">
+    <h1 class="page-title">Internal Memo</h1>
+    <p class="page-subtitle">AI-generated internal communications to rally your team around the Rover AI launch. Share with sales, support, and leadership.</p>
+
+    <div id="memoLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Internal memos are personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="memoContent" style="display:none;">
+      <div class="template-tabs">
+        <button class="template-tab active" data-tab="memo-leadership">Leadership Briefing</button>
+        <button class="template-tab" data-tab="memo-sales">Sales Enablement</button>
+        <button class="template-tab" data-tab="memo-support">Support Team</button>
+      </div>
+
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Generate internal memos to prepare different teams for the Rover AI launch.</p>
+        <button class="generate-btn" onclick="generateContent('memo')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Internal Memo</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="memo-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SALES TOOLKIT ==================== -->
+  <div class="page" id="page-sales">
+    <h1 class="page-title">Sales Toolkit</h1>
+    <p class="page-subtitle">AI-generated sales tools personalized for your market. Generate battlecards, talk tracks, and value sheets to equip your sales team.</p>
+
+    <div id="salesLock" class="lock-notice">
+      <span class="lock-icon">🔒</span> <strong>Complete Your Profile First</strong> — Sales tools are personalized from your profile data. Fill out the intake form to unlock this feature.
+      <br><button class="btn-orange" style="margin-top:12px;" onclick="navigateTo('profile')">⚙ Complete Your Profile</button>
+    </div>
+
+    <div id="salesContent" style="display:none;">
+      <div class="template-tabs">
+        <button class="template-tab active" data-tab="sales-battlecard">Battlecard</button>
+        <button class="template-tab" data-tab="sales-talktrack">Talk Track</button>
+        <button class="template-tab" data-tab="sales-objections">Objection Handler</button>
+        <button class="template-tab" data-tab="sales-roi">ROI Calculator</button>
+      </div>
+
+      <div class="ai-gen-section">
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Equip your sales team with personalized battlecards, talk tracks, and objection handlers.</p>
+        <button class="generate-btn" onclick="generateContent('sales')">
+          <span class="spinner"></span>
+          <span class="btn-text">✨ Generate Sales Tools</span>
+        </button>
+      </div>
+
+      <div class="ai-output" id="sales-output"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LAUNCH READINESS ==================== -->
+  <div class="page" id="page-checklist">
+    <h1 class="page-title">Launch Readiness</h1>
+    <p class="page-subtitle">Track your progress across all partner planning tasks. Check off items as you complete them.</p>
+
+    <div class="card">
+      <div class="checklist-header">
+        <h3 style="display:flex;align-items:center;gap:8px;font-size:17px;">🚀 Launch Readiness</h3>
+        <span class="checklist-progress" id="checklistProgress">0 of 13 tasks</span>
+      </div>
+
+      <div class="checklist-tabs">
+        <button class="checklist-tab active" data-filter="all">All</button>
+        <button class="checklist-tab" data-filter="prepare">Prepare (0/3)</button>
+        <button class="checklist-tab" data-filter="customize">Customize & Train (0/4)</button>
+        <button class="checklist-tab" data-filter="launch">Launch (0/3)</button>
+        <button class="checklist-tab" data-filter="activate">Activate & Grow (0/3)</button>
+      </div>
+
+      <div id="checklistItems">
+        <div class="checklist-category" data-cat="prepare">👤 PREPARE</div>
+
+        <div class="check-item" data-cat="prepare">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Review this Campaign-in-a-Box</div>
+            <div class="check-desc">Read through the messaging guide, timeline, and value propositions</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="prepare">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Complete your partner profile</div>
+            <div class="check-desc">Fill out the intake form to get AI-personalized messaging</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="prepare">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Identify first target customers</div>
+            <div class="check-desc">Pick 5–10 customers most likely to benefit from Rover AI</div>
+          </div>
+        </div>
+
+        <div class="checklist-category" data-cat="customize">📦 CUSTOMIZE & TRAIN</div>
+
+        <div class="check-item" data-cat="customize">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Receive campaign kit (week of Apr 13)</div>
+            <div class="check-desc">Finalized Campaign-in-a-Box distributed after Go/No-Go decision</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="customize">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Customize messaging for your market</div>
+            <div class="check-desc">Adapt headlines, value props, and subject lines for your vertical</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="customize">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Attend partner training (April – May)</div>
+            <div class="check-desc">Deepen expertise on Rover AI capabilities, use cases, and integrations</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="customize">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Draft launch communications</div>
+            <div class="check-desc">Prepare emails, social posts, and internal announcements</div>
+          </div>
+        </div>
+
+        <div class="checklist-category" data-cat="launch">🚀 LAUNCH</div>
+
+        <div class="check-item" data-cat="launch">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Finalize comms after Go/No-Go (April)</div>
+            <div class="check-desc">Do not send customer communications before the green light</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="launch">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Execute launch communications (May)</div>
+            <div class="check-desc">Send emails, publish social, notify sales team</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="launch">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Direct customers to Rover AI</div>
+            <div class="check-desc">Share access links and demo videos</div>
+          </div>
+        </div>
+
+        <div class="checklist-category" data-cat="activate">🔧 ACTIVATE & GROW</div>
+
+        <div class="check-item" data-cat="activate">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Execute partner activation campaigns (June–Sept)</div>
+            <div class="check-desc">Use Campaign-in-a-Box to build vertical-specific materials and run outreach</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="activate">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Create vertical one-pagers with CiaB tools</div>
+            <div class="check-desc">Build customized collateral for your target industries</div>
+          </div>
+        </div>
+
+        <div class="check-item" data-cat="activate">
+          <input type="checkbox" onchange="updateChecklist()">
+          <div>
+            <div class="check-label">Capture customer success stories</div>
+            <div class="check-desc">Document wins and nominate customers for innovation showcase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================
+     API KEY MODAL
+     ============================================ -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <h3>🔑 AI Content Generation Setup</h3>
+    <p>To enable AI-powered content generation, enter your API key below. Your key is stored locally in your browser and never sent to any server except the AI provider.</p>
+
+    <div class="form-group">
+      <label>AI Provider</label>
+      <select id="aiProvider">
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openai">OpenAI (GPT-4)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>API Key</label>
+      <input type="password" id="apiKey" placeholder="sk-...">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeApiModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveApiKey()">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+// ============================================
+// STATE
+// ============================================
+let state = {
+  profileComplete: false,
+  profile: {},
+  apiKey: '',
+  aiProvider: 'anthropic',
+  checklist: new Array(13).fill(false),
+  generatedContent: {}
+};
+
+// Load state from memory
+try {
+  const saved = JSON.parse(localStorage.getItem('roverCIAB') || '{}');
+  if (saved.profileComplete !== undefined) state = { ...state, ...saved };
+} catch(e) {}
+
+// ============================================
+// NAVIGATION
+// ============================================
+document.querySelectorAll('.sidebar-item[data-page]').forEach(item => {
+  item.addEventListener('click', () => navigateTo(item.dataset.page));
+});
+
+document.querySelectorAll('.step-card[data-page], .up-next-card[data-page]').forEach(item => {
+  item.addEventListener('click', () => navigateTo(item.dataset.page));
+});
+
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+
+  const sidebarItem = document.querySelector(`.sidebar-item[data-page="${page}"]`);
+  if (sidebarItem) sidebarItem.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+// ============================================
+// TEMPLATE TABS
+// ============================================
+document.querySelectorAll('.template-tabs').forEach(tabGroup => {
+  tabGroup.querySelectorAll('.template-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabGroup.querySelectorAll('.template-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+});
+
+// ============================================
+// CHECKLIST TABS
+// ============================================
+document.querySelectorAll('.checklist-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.checklist-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    const filter = tab.dataset.filter;
+    document.querySelectorAll('.check-item, .checklist-category').forEach(item => {
+      if (filter === 'all') {
+        item.style.display = '';
+      } else {
+        item.style.display = item.dataset.cat === filter ? '' : 'none';
+      }
+    });
+  });
+});
+
+// ============================================
+// CHECKLIST
+// ============================================
+function updateChecklist() {
+  const checks = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+  let done = 0;
+  checks.forEach((cb, i) => {
+    state.checklist[i] = cb.checked;
+    cb.closest('.check-item').classList.toggle('checked', cb.checked);
+    if (cb.checked) done++;
+  });
+
+  const total = checks.length;
+  document.getElementById('checklistProgress').textContent = `${done} of ${total} tasks`;
+  document.getElementById('checklistBadge').textContent = `${done}/${total}`;
+
+  // Update tab counts
+  ['prepare','customize','launch','activate'].forEach(cat => {
+    const catItems = document.querySelectorAll(`.check-item[data-cat="${cat}"] input`);
+    let catDone = 0;
+    catItems.forEach(c => { if (c.checked) catDone++; });
+    const tabBtn = document.querySelector(`.checklist-tab[data-filter="${cat}"]`);
+    if (tabBtn) {
+      const label = tabBtn.textContent.split('(')[0].trim();
+      tabBtn.textContent = `${label} (${catDone}/${catItems.length})`;
+    }
+  });
+
+  saveState();
+  updateProgress();
+}
+
+// ============================================
+// PROGRESS TRACKING
+// ============================================
+function updateProgress() {
+  let completed = 0;
+  const total = 9;
+
+  if (state.profileComplete) completed++;
+  if (state.generatedContent.email) completed++;
+  if (state.generatedContent.social) completed++;
+  if (state.generatedContent.blog) completed++;
+  if (state.generatedContent.press) completed++;
+  if (state.generatedContent.memo) completed++;
+  if (state.generatedContent.sales) completed++;
+  // Messaging guide counts as visited
+  completed++; // Always count messaging guide as available
+  // Checklist gets counted as 1 if any items checked
+  if (state.checklist.some(c => c)) completed++;
+
+  const pct = Math.round((completed / total) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('doneCount').textContent = completed;
+  document.getElementById('remainCount').textContent = total - completed;
+
+  // Update SVG circle
+  const circle = document.getElementById('progressCircle');
+  const circumference = 2 * Math.PI * 38;
+  circle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+}
+
+// ============================================
+// PROFILE
+// ============================================
+function saveProfile() {
+  const fields = ['companyName','contactName','companyUrl','industry','customerSize','painPoints','keySystems','aiCapabilities','competitors','uniqueValue'];
+  const profile = {};
+  let hasData = false;
+
+  fields.forEach(f => {
+    const val = document.getElementById(f).value.trim();
+    profile[f] = val;
+    if (val) hasData = true;
+  });
+
+  if (!hasData) {
+    alert('Please fill in at least some fields to personalize your campaign.');
+    return;
+  }
+
+  state.profile = profile;
+  state.profileComplete = true;
+  saveState();
+
+  document.getElementById('profileSavedMsg').style.display = 'block';
+
+  // Unlock all content sections
+  ['email','social','blog','press','memo','sales'].forEach(section => {
+    const lock = document.getElementById(section + 'Lock');
+    const content = document.getElementById(section + 'Content');
+    if (lock) lock.style.display = 'none';
+    if (content) content.style.display = 'block';
+  });
+
+  // Update profile badge
+  const profileBadge = document.querySelector('.sidebar-item[data-page="profile"] .badge');
+  if (profileBadge) {
+    profileBadge.textContent = 'DONE';
+    profileBadge.className = 'badge';
+    profileBadge.style.background = 'rgba(40,167,69,0.2)';
+    profileBadge.style.color = '#28a745';
+  }
+
+  updateProgress();
+}
+
+function clearProfile() {
+  if (!confirm('Are you sure you want to clear all profile data?')) return;
+  const fields = ['companyName','contactName','companyUrl','industry','customerSize','painPoints','keySystems','aiCapabilities','competitors','uniqueValue'];
+  fields.forEach(f => document.getElementById(f).value = '');
+  state.profileComplete = false;
+  state.profile = {};
+  saveState();
+  document.getElementById('profileSavedMsg').style.display = 'none';
+}
+
+// ============================================
+// AI CONTENT GENERATION
+// ============================================
+function showApiModal() {
+  document.getElementById('apiModal').classList.add('visible');
+  if (state.apiKey) document.getElementById('apiKey').value = state.apiKey;
+  if (state.aiProvider) document.getElementById('aiProvider').value = state.aiProvider;
+}
+
+function closeApiModal() {
+  document.getElementById('apiModal').classList.remove('visible');
+}
+
+function saveApiKey() {
+  state.apiKey = document.getElementById('apiKey').value.trim();
+  state.aiProvider = document.getElementById('aiProvider').value;
+  saveState();
+  closeApiModal();
+}
+
+async function generateContent(type) {
+  if (!state.apiKey) {
+    showApiModal();
+    return;
+  }
+
+  if (!state.profileComplete) {
+    alert('Please complete your profile first to generate personalized content.');
+    navigateTo('profile');
+    return;
+  }
+
+  const btn = event.target.closest('.generate-btn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const profile = state.profile;
+  const activeTab = btn.closest('.page').querySelector('.template-tab.active');
+  const tabLabel = activeTab ? activeTab.textContent : '';
+
+  const prompts = {
+    email: `You are a B2B marketing expert. Generate a professional ${tabLabel || 'launch announcement'} email for a Rover AI partner.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Industry: ${profile.industry || 'Technology'}
+- Customer Size: ${profile.customerSize || 'Mid-Market'}
+- Customer Pain Points: ${profile.painPoints || 'Manual data entry, slow reporting'}
+- Key Systems: ${profile.keySystems || 'Legacy ERP systems'}
+- Unique Value: ${profile.uniqueValue || 'Deep industry expertise'}
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. It enables natural language queries, automated actions (email, record creation), contextual suggestions, and proactive insights — all within the ERP. Key value props: Ask anything & get instant answers, automate repetitive tasks, context-aware intelligence, built on trust with enterprise security.
+
+Generate a complete, ready-to-send email with:
+- Subject line
+- Preview text
+- Full email body with compelling copy
+- Clear call to action
+- Professional tone appropriate for ${profile.industry || 'B2B'} customers
+
+Format the output clearly with headers for each section.`,
+
+    social: `You are a social media marketing expert. Generate ${tabLabel || 'LinkedIn'} posts for a Rover AI partner.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Industry: ${profile.industry || 'Technology'}
+- Pain Points: ${profile.painPoints || 'Manual processes, slow reporting'}
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. Natural language queries, automated actions, contextual intelligence, enterprise-grade security.
+
+Generate 3 distinct social posts for ${tabLabel || 'LinkedIn'}:
+1. Launch announcement post
+2. Feature highlight post
+3. Customer pain point / solution post
+
+Each post should be platform-appropriate in length and tone. Include relevant hashtags.`,
+
+    blog: `You are a content marketing expert. Generate a ${tabLabel || 'launch announcement'} blog article for a Rover AI partner.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Industry: ${profile.industry || 'Technology'}
+- Customer Pain Points: ${profile.painPoints || 'Manual processes'}
+- Target Audience: ${profile.customerSize || 'Mid-market'} businesses
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. Natural language queries to your live business data, automated actions, contextual intelligence, enterprise-grade security.
+
+Generate a complete blog article (~800 words) with:
+- Compelling headline
+- Introduction that hooks the reader with a relevant pain point
+- Body sections covering key benefits
+- Customer-focused language (not product-focused)
+- Strong conclusion with call to action
+
+Write in a professional but approachable tone appropriate for ${profile.industry || 'B2B'} decision-makers.`,
+
+    press: `You are a PR professional. Generate a press release announcing a Rover AI partnership.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Contact: ${profile.contactName || 'Company Representative'}
+- Website: ${profile.companyUrl || 'www.example.com'}
+- Industry Focus: ${profile.industry || 'Technology'}
+- Unique Value: ${profile.uniqueValue || 'Deep industry expertise'}
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. Natural language queries, automated actions, contextual intelligence, enterprise-grade security.
+
+Generate a complete press release with:
+- Headline
+- Subheadline
+- Dateline
+- Full press release body (quotes from both partner and Zumasys)
+- About sections for both companies
+- Media contact information (placeholder)
+
+Follow AP style press release format.`,
+
+    memo: `You are an internal communications expert. Generate a ${tabLabel || 'leadership briefing'} internal memo about Rover AI.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Industry: ${profile.industry || 'Technology'}
+- Key Capabilities: ${profile.aiCapabilities || 'Natural language queries, automated actions'}
+- Competitive Landscape: ${profile.competitors || 'Legacy ERP vendors'}
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. Natural language queries, automated actions, contextual intelligence, enterprise-grade security.
+
+Generate a ${tabLabel || 'leadership briefing'} memo with:
+- Subject line
+- Executive summary
+- Key talking points
+- Timeline and next steps
+- Action items for the team
+
+Professional internal tone. Concise and actionable.`,
+
+    sales: `You are a sales enablement expert. Generate a ${tabLabel || 'battlecard'} for Rover AI.
+
+PARTNER PROFILE:
+- Company: ${profile.companyName || 'Partner Company'}
+- Industry: ${profile.industry || 'Technology'}
+- Customer Pain Points: ${profile.painPoints || 'Manual processes'}
+- Competitors: ${profile.competitors || 'SAP, NetSuite, Acumatica'}
+- Unique Value: ${profile.uniqueValue || 'Deep industry expertise'}
+
+ABOUT ROVER AI:
+Rover AI is an AI-powered assistant built into Rover ERP by Zumasys. Natural language queries, automated actions, contextual intelligence, enterprise-grade security. Built on 40+ years of trusted PICK/MultiValue data solutions.
+
+Generate a comprehensive ${tabLabel || 'sales battlecard'} with:
+- Quick pitch (30-second elevator pitch)
+- Key differentiators vs. competitors
+- Common objections and responses
+- Discovery questions to ask prospects
+- Proof points and ROI metrics
+- Closing strategies
+
+Format clearly with sections and bullet points for easy reference by sales reps.`
+  };
+
+  const prompt = prompts[type] || prompts.email;
+
+  try {
+    let result;
+
+    if (state.aiProvider === 'anthropic') {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': state.apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 2048,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+      result = data.content[0].text;
+    } else {
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${state.apiKey}`
+        },
+        body: JSON.stringify({
+          model: 'gpt-4o',
+          messages: [{ role: 'user', content: prompt }],
+          max_tokens: 2048
+        })
+      });
+
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+      result = data.choices[0].message.content;
+    }
+
+    const outputEl = document.getElementById(type + '-output');
+    outputEl.innerHTML = `<button class="copy-btn" onclick="copyContent('${type}')">📋 Copy</button>` + formatOutput(result);
+    outputEl.classList.add('visible');
+
+    state.generatedContent[type] = true;
+    saveState();
+    updateProgress();
+
+  } catch (err) {
+    alert('Error generating content: ' + err.message + '\n\nPlease check your API key and try again.');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+function formatOutput(text) {
+  // Basic markdown-like formatting
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^### (.+)$/gm, '<h4 style="margin:16px 0 8px;color:var(--tarawera);">$1</h4>')
+    .replace(/^## (.+)$/gm, '<h4 style="margin:20px 0 10px;font-size:16px;color:var(--tarawera);">$1</h4>')
+    .replace(/^# (.+)$/gm, '<h4 style="margin:24px 0 12px;font-size:18px;color:var(--tarawera);">$1</h4>')
+    .replace(/^- (.+)$/gm, '<div style="padding:2px 0 2px 16px;">• $1</div>')
+    .replace(/^(\d+)\. (.+)$/gm, '<div style="padding:2px 0 2px 16px;">$1. $2</div>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function copyContent(type) {
+  const el = document.getElementById(type + '-output');
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = el.querySelector('.copy-btn');
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy', 2000);
+  });
+}
+
+// ============================================
+// STATE PERSISTENCE
+// ============================================
+function saveState() {
+  try {
+    // Only save non-sensitive parts to localStorage
+    const toSave = { ...state };
+    // Keep API key in state but still save it (it's the user's own key on their own machine)
+    localStorage.setItem('roverCIAB', JSON.stringify(toSave));
+  } catch(e) {}
+}
+
+// ============================================
+// INITIALIZATION
+// ============================================
+function init() {
+  // Restore profile form
+  if (state.profile) {
+    Object.keys(state.profile).forEach(key => {
+      const el = document.getElementById(key);
+      if (el) el.value = state.profile[key] || '';
+    });
+  }
+
+  // Restore checklist
+  const checks = document.querySelectorAll('#checklistItems input[type="checkbox"]');
+  checks.forEach((cb, i) => {
+    if (state.checklist[i]) {
+      cb.checked = true;
+      cb.closest('.check-item').classList.add('checked');
+    }
+  });
+
+  // Unlock content sections if profile complete
+  if (state.profileComplete) {
+    ['email','social','blog','press','memo','sales'].forEach(section => {
+      const lock = document.getElementById(section + 'Lock');
+      const content = document.getElementById(section + 'Content');
+      if (lock) lock.style.display = 'none';
+      if (content) content.style.display = 'block';
+    });
+
+    document.getElementById('profileSavedMsg').style.display = 'block';
+
+    const profileBadge = document.querySelector('.sidebar-item[data-page="profile"] .badge');
+    if (profileBadge) {
+      profileBadge.textContent = 'DONE';
+      profileBadge.className = 'badge';
+      profileBadge.style.background = 'rgba(40,167,69,0.2)';
+      profileBadge.style.color = '#28a745';
+    }
+  }
+
+  updateChecklist();
+  updateProgress();
+}
+
+init();
+</script>
+</body>
+</html>
